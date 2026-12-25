@@ -10,7 +10,12 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ApiResource(
     operations: [
-        new Get(uriTemplate: '/notification-policies/{id}'),
+        // The route itself is declared by the NotificationPolicy entity; this operation only reuses it
+        // so that the DTO keeps its IRI. Declaring it twice is an error since API Platform 4.3.
+        new Get(
+            uriTemplate: '/notification-policies/{id}',
+            routeName: '_api_/notification-policies/{id}_get',
+        ),
     ],
 )]
 class NotificationPolicyDto

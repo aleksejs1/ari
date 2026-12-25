@@ -1,6 +1,6 @@
 import { api } from '@/lib/axios'
 
-interface ChangePasswordPayload {
+export interface ChangePasswordPayload {
   currentPassword: string
   newPassword: string
 }
